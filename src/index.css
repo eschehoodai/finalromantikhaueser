@@ -2709,5 +2709,146 @@ input[type="number"].form-control {
   }
 }
 
+/* ============================================================
+   DEZEMBER ADVENTS-BALKEN (STARTSEITE, VARIANTE A – SCHMAL)
+   ============================================================ */
+.advent-strip {
+  background: var(--on-background);
+  color: var(--surface);
+  border-top: 1px solid rgba(197, 160, 89, 0.35);
+  border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+  padding: 0.85rem 0;
+}
+
+.advent-strip-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.5rem;
+}
+
+.advent-strip-content {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.advent-strip-badge {
+  flex-shrink: 0;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-container);
+  border: 1px solid rgba(197, 160, 89, 0.45);
+  background: rgba(197, 160, 89, 0.1);
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+}
+
+.advent-strip-text {
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: rgba(251, 251, 226, 0.86);
+  margin: 0;
+}
+
+.advent-strip-text strong {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--surface);
+}
+
+.advent-strip-price {
+  color: var(--primary-container) !important;
+  font-family: var(--font-sans) !important;
+  white-space: nowrap;
+}
+
+.advent-strip-sep {
+  margin: 0 0.5rem;
+  color: rgba(197, 160, 89, 0.6);
+}
+
+.advent-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-shrink: 0;
+}
+
+.advent-strip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 1.15rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(135deg, var(--primary-container), var(--primary));
+  color: #ffffff;
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s var(--ease-elegant), filter 0.2s var(--ease-elegant);
+}
+
+.advent-strip-btn:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+  color: #ffffff;
+}
+
+.advent-strip-link {
+  font-size: 0.82rem;
+  color: rgba(251, 251, 226, 0.72);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+.advent-strip-link:hover {
+  color: var(--primary-container);
+}
+
+#buchungsanfrage {
+  scroll-margin-top: 90px;
+}
+
+.arrangement-prefill-note {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(197, 160, 89, 0.14);
+  border: 1px solid rgba(119, 90, 25, 0.28);
+  border-radius: 0.35rem;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--on-background);
+}
+
+@media (max-width: 960px) {
+  .advent-strip-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .advent-strip-content {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .advent-strip-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
 
 

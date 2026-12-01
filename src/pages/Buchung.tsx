@@ -1,13 +1,41 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import FaqAccordion from '../components/ui/FaqAccordion';
 import SEO from '../components/seo/SEO';
 
+const ADVENT_PREFILL_TEXT =
+  'Ich interessiere mich für das Arrangement „Romantisches Advents-Wochenende“ im Dezember (2 Übernachtungen Fr–So inkl. Frühstücksbuffet, weihnachtlichem 3-Gang-Abendmenü am Kaminfeuer, Punsch & Feuerzangenbowle, 179,– € p. P.) und bitte um Prüfung der Verfügbarkeit.';
+
 export default function Buchung() {
   useScrollReveal();
 
+  const [searchParams] = useSearchParams();
+  const { hash } = useLocation();
+  const isAdventArrangement = searchParams.get('arrangement') === 'advent';
+
   const [formStatus, setFormStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
+  const [nachricht, setNachricht] = useState(() =>
+    isAdventArrangement ? ADVENT_PREFILL_TEXT : ''
+  );
+
+  useEffect(() => {
+    if (isAdventArrangement) {
+      setNachricht((prev) => (prev.trim() === '' ? ADVENT_PREFILL_TEXT : prev));
+    }
+  }, [isAdventArrangement]);
+
+  useEffect(() => {
+    if (hash === '#buchungsanfrage') {
+      const scrollTimer = window.setTimeout(() => {
+        document
+          .getElementById('buchungsanfrage')
+          ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
+      return () => window.clearTimeout(scrollTimer);
+    }
+  }, [hash]);
 
   const handleBookingSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -35,6 +63,7 @@ export default function Buchung() {
       if (res.ok && result?.success) {
         setFormStatus('success');
         form.reset();
+        setNachricht('');
       } else {
         setFormStatus('error');
         setErrorMessage(
@@ -222,7 +251,7 @@ export default function Buchung() {
       </section>
 
       {/* BUCHUNGSANFRAGE */}
-      <section className="section section-alt">
+      <section id="buchungsanfrage" className="section section-alt">
         <div className="container-narrow">
           <div
             className="reveal"
@@ -271,6 +300,14 @@ export default function Buchung() {
               </div>
             ) : (
               <form onSubmit={handleBookingSubmit}>
+                {isAdventArrangement && (
+                  <div className="arrangement-prefill-note">
+                    <span>✦</span>
+                    <span>
+                      <strong>Romantisches Advents-Wochenende (Dezember 2026)</strong> – Ihre Nachricht ist bereits vorausgefüllt. Ergänzen Sie einfach Wunschdatum und Kontaktdaten.
+                    </span>
+                  </div>
+                )}
                 {formStatus === 'error' && (
                   <div
                     style={{
@@ -385,6 +422,8 @@ export default function Buchung() {
                     name="nachricht"
                     className="form-control"
                     rows={5}
+                    value={nachricht}
+                    onChange={(e) => setNachricht(e.target.value)}
                     placeholder="Besondere Wünsche, bevorzugte Zimmerkategorie, Verpflegung etc."
                   />
                 </div>

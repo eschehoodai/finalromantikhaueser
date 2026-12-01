@@ -52,7 +52,7 @@ const arrangements: Arrangement[] = [
     overline: 'Advent',
     title: 'Romantisches Advents-Wochenende',
     desc: '2 Übernachtungen (Freitag bis Sonntag) inklusive reichhaltiges Frühstücksbuffet und weihnachtliches 3-Gang-Abendmenü, am Kaminfeuer sowie hausgemachter Punsch, Feuerzangenbowle und Rumtopf.',
-    extra: 'Zeitraum: 07.11. – 19.12.2025',
+    extra: 'Zeitraum: Adventswochenenden im Dezember 2026 (Freitag bis Sonntag)',
     price: '179,– €',
     priceSub: 'pro Person / 2 Tage',
   },
@@ -145,7 +145,11 @@ export default function Arrangements() {
                       {pkg.price} <small>{pkg.priceSub}</small>
                     </p>
                     <Link
-                      to="/buchung"
+                      to={
+                        pkg.overline === 'Advent'
+                          ? '/buchung?arrangement=advent#buchungsanfrage'
+                          : '/buchung'
+                      }
                       className="btn btn-primary"
                       style={{
                         marginTop: '1.25rem',

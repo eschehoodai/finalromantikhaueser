@@ -41,6 +41,35 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ========== DEZEMBER ADVENTS-BALKEN ========== */}
+      <section className="advent-strip" aria-label="Dezember-Arrangement: Romantisches Advents-Wochenende">
+        <div className="container advent-strip-inner">
+          <div className="advent-strip-content">
+            <span className="advent-strip-badge">Dezember</span>
+            <p className="advent-strip-text">
+              <strong>Romantisches Advents-Wochenende</strong>
+              <span className="advent-strip-sep" aria-hidden="true">·</span>
+              <span>
+                2 Nächte (Fr–So) inkl. Frühstücksbuffet, weihnachtlichem 3-Gang-Menü am Kaminfeuer &amp; Punsch
+              </span>
+              <span className="advent-strip-sep" aria-hidden="true">·</span>
+              <strong className="advent-strip-price">179,– € p. P.</strong>
+            </p>
+          </div>
+          <div className="advent-strip-actions">
+            <Link
+              to="/buchung?arrangement=advent#buchungsanfrage"
+              className="advent-strip-btn"
+            >
+              Jetzt anfragen →
+            </Link>
+            <Link to="/arrangements" className="advent-strip-link">
+              Details
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ========== INTRO ========== */}
       <section className="section">
         <div className="container">

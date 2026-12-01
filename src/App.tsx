@@ -5,6 +5,7 @@ import ScrollToTop from './components/layout/ScrollToTop';
 import BackgroundMusic from './components/layout/BackgroundMusic';
 import FloatingQuickbook from './components/ui/FloatingQuickbook';
 import ConsentManager from './components/ui/ConsentManager';
+import Snowfall from './components/ui/Snowfall';
 import StructuredData from './components/seo/StructuredData';
 import { CookieProvider } from './context/CookieContext';
 
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="*" element={<Home />} />
         </Routes>
         <Footer />
+        <Snowfall />
         <FloatingQuickbook />
         <BackgroundMusic />
         <ConsentManager />

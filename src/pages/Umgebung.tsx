@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import Lightbox, { type LightboxImage } from '../components/ui/Lightbox';
 import SEO from '../components/seo/SEO';
@@ -278,6 +279,55 @@ export default function Umgebung() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EINKEHR & KULINARIK */}
+      <section className="section">
+        <div className="container">
+          <div className="split split-offset reveal">
+            <div className="split-text">
+              <p className="overline">Einkehr &amp; Kulinarik im Zittauer Gebirge</p>
+              <h2>Gut essen nach Ihrer Wanderung in Jonsdorf</h2>
+              <p>
+                Nach einer Tour zu den Nonnenfelsen, durch die Jonsdorfer Felsenstadt
+                oder hinauf zur Lausche lädt unser{' '}
+                <strong>Restaurant „Zum Lindengarten“</strong> im historischen
+                Umgebindehaus zur genussvollen Einkehr ein – direkt im Kurort
+                Jonsdorf und täglich geöffnet.
+              </p>
+              <p>
+                An <strong>Samstagen, Sonntagen und Feiertagen bereits ab 12:00 Uhr</strong>{' '}
+                zum warmen Mittagessen sowie <strong>Montag bis Freitag ab 15:00 Uhr</strong>{' '}
+                und jeden Abend verwöhnen wir Sie mit Oberlausitzer Spezialitäten,
+                böhmischen Klassikern wie Original Mährischen Spatzen, marinierten
+                Ochsenbäckchen oder Zanderfilet – im gemütlichen Kaminzimmer, in der
+                Blockstube oder im sommerlichen Biergarten.
+              </p>
+              <div
+                style={{
+                  display: 'flex',
+                  gap: '1rem',
+                  flexWrap: 'wrap',
+                  marginTop: '1.5rem',
+                }}
+              >
+                <Link to="/restaurant" className="btn btn-primary">
+                  Unser Restaurant entdecken →
+                </Link>
+                <Link to="/kontakt" className="btn btn-secondary">
+                  Tisch reservieren
+                </Link>
+              </div>
+            </div>
+            <div className="split-img">
+              <img
+                src="/bilder/restaurant-kaminzimmer.jpg"
+                alt="Kaminzimmer im Restaurant Zum Lindengarten in Jonsdorf"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
       </section>

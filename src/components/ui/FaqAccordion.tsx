@@ -1,12 +1,21 @@
 import { useState } from 'react';
 
-interface FaqItem {
+export interface FaqItem {
   id: string;
   question: string;
   answer: string;
 }
 
-const FAQ_ITEMS: FaqItem[] = [
+export interface FaqAccordionProps {
+  items?: FaqItem[];
+  overline?: string;
+  title?: string;
+  subtitle?: string;
+  headlineId?: string;
+  sectionClassName?: string;
+}
+
+const DEFAULT_FAQ_ITEMS: FaqItem[] = [
   {
     id: 'anreise-lage',
     question: 'Wie erreichen wir das Romantik Hotel Zum Lindengarten in Jonsdorf (z. B. aus Richtung Cottbus oder Dresden)?',
@@ -39,8 +48,17 @@ const FAQ_ITEMS: FaqItem[] = [
   },
 ];
 
-export default function FaqAccordion() {
-  const [openIds, setOpenIds] = useState<Set<string>>(new Set([FAQ_ITEMS[0].id]));
+export default function FaqAccordion({
+  items = DEFAULT_FAQ_ITEMS,
+  overline = 'Wissenswertes für Ihren Aufenthalt',
+  title = 'Häufig gestellte Fragen (FAQ)',
+  subtitle = 'Hier finden Sie Antworten zu Anreise, Ausflugszielen im Dreiländereck, unserem historischen Umgebindehaus und Ihrer Reservierung.',
+  headlineId = 'faq-headline',
+  sectionClassName = 'section faq-section',
+}: FaqAccordionProps = {}) {
+  const [openIds, setOpenIds] = useState<Set<string>>(
+    () => new Set(items.length > 0 ? [items[0].id] : [])
+  );
 
   const toggleItem = (id: string) => {
     setOpenIds((prev) => {
@@ -57,7 +75,7 @@ export default function FaqAccordion() {
   const faqSchema = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map((item) => ({
+    mainEntity: items.map((item) => ({
       '@type': 'Question',
       name: item.question,
       acceptedAnswer: {
@@ -68,7 +86,7 @@ export default function FaqAccordion() {
   };
 
   return (
-    <section className="section faq-section" aria-labelledby="faq-headline" style={{ paddingBottom: '4rem' }}>
+    <section className={sectionClassName} aria-labelledby={headlineId} style={{ paddingBottom: '4rem' }}>
       {/* Schema.org FAQPage Structured Data fuer Suchmaschinen & KI-Assistenten */}
       <script
         type="application/ld+json"
@@ -77,17 +95,17 @@ export default function FaqAccordion() {
 
       <div className="container-narrow">
         <div className="reveal" style={{ textAlign: 'center', marginBottom: '2.5rem' }}>
-          <p className="overline">Wissenswertes für Ihren Aufenthalt</p>
-          <h2 id="faq-headline" style={{ fontSize: 'var(--headline-lg)', marginTop: '.5rem' }}>
-            Häufig gestellte Fragen (FAQ)
+          <p className="overline">{overline}</p>
+          <h2 id={headlineId} style={{ fontSize: 'var(--headline-lg)', marginTop: '.5rem' }}>
+            {title}
           </h2>
           <p style={{ color: 'var(--on-surface-variant)', maxWidth: '640px', margin: '.75rem auto 0' }}>
-            Hier finden Sie Antworten zu Anreise, Ausflugszielen im Dreiländereck, unserem historischen Umgebindehaus und Ihrer Reservierung.
+            {subtitle}
           </p>
         </div>
 
         <div className="faq-list reveal" style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-          {FAQ_ITEMS.map((item) => {
+          {items.map((item) => {
             const isOpen = openIds.has(item.id);
             return (
               <div

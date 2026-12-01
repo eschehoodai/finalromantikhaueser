@@ -2,7 +2,35 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import Lightbox, { type LightboxImage } from '../components/ui/Lightbox';
+import FaqAccordion, { type FaqItem } from '../components/ui/FaqAccordion';
 import SEO from '../components/seo/SEO';
+
+const restaurantFaqItems: FaqItem[] = [
+  {
+    id: 'gut-essen-jonsdorf',
+    question: 'Wo kann man in Jonsdorf und im Zittauer Gebirge gut essen gehen?',
+    answer:
+      'Im Restaurant des Romantik Hotels „Zum Lindengarten“ (Großschönauer Straße 21, Kurort Jonsdorf) erwarten Sie täglich frische regionale Oberlausitzer Spezialitäten, gutbürgerliche Hausmannskost und böhmisch inspirierte Klassiker – von Original Mährischen Spatzen mit hausgemachten böhmischen Knödeln über Schweinelendenbraten und Rinderrouladen bis zu marinierten Ochsenbäckchen und Zanderfilet. Auch Tagesgäste und Ausflügler sind herzlich willkommen.',
+  },
+  {
+    id: 'mittagessen-oeffnungszeiten',
+    question: 'Gibt es im Restaurant „Zum Lindengarten“ warmes Mittagessen?',
+    answer:
+      'Ja: An Samstagen, Sonntagen und Feiertagen öffnen wir bereits ab 12:00 Uhr für ein warmes Mittagessen – ideal nach einer Wanderung zu den Nonnenfelsen, in die Jonsdorfer Felsenstadt oder zur Lausche. Montag bis Freitag sind wir täglich ab 15:00 Uhr durchgehend für Ihre Nachmittagseinkehr und das Abendessen für Sie da. Für Gruppen und besondere Vorbestellungen sprechen Sie uns gern telefonisch unter 035844 70654 an.',
+  },
+  {
+    id: 'romantisches-abendessen',
+    question: 'Eignet sich das Restaurant für ein romantisches Abendessen am Kamin?',
+    answer:
+      'Ja, das gemütliche Kaminzimmer mit echtem Kaminfeuer und unsere historische Blockstube im über 200 Jahre alten, denkmalgeschützten Umgebindehaus bieten ein besonders stimmungsvolles Ambiente für Paare und Genießer. Neben der Speisekarte servieren wir täglich ein 3-Gänge-Abendmenü (ab 28,00 €) sowie im Rahmen unseres Romantik-Arrangements ein 4-Gänge-Candle-Light-Dinner bei Kerzenschein.',
+  },
+  {
+    id: 'tischreservierung-feiern',
+    question: 'Wie kann ich einen Tisch reservieren oder eine Familienfeier planen?',
+    answer:
+      'Tischreservierungen, Vorbestellungen und Anfragen für Feiern bis 40 Personen (mit 3-Gänge-Menü oder Buffet) nehmen wir direkt telefonisch unter +49 35844 70654, per E-Mail an buchung@romantikhaeuser.de oder über unser Online-Kontaktformular entgegen. In der warmen Jahreszeit genießen Sie unsere Küche außerdem in unserem idyllischen Biergarten.',
+  },
+];
 
 const restaurantImages: LightboxImage[] = [
   { src: '/bilder/restaurant-biergarten.jpg', alt: 'Biergarten' },
@@ -138,6 +166,16 @@ export default function Restaurant() {
           </div>
         </div>
       </section>
+
+      {/* KULINARIK FAQ */}
+      <FaqAccordion
+        items={restaurantFaqItems}
+        overline="Gut essen in Jonsdorf"
+        title="Häufige Fragen zu unserem Restaurant"
+        subtitle="Alles Wichtige rund um Mittagessen am Wochenende, romantisches Abendessen am Kamin, regionale Spezialitäten und Tischreservierungen im Zittauer Gebirge."
+        headlineId="restaurant-faq-headline"
+        sectionClassName="section section-alt faq-section"
+      />
 
       {/* CTA */}
       <section

@@ -8,8 +8,8 @@ export default function Home() {
   return (
     <main>
       <SEO
-        title="Romantik Hotel Zum Lindengarten – Urlaub im Zittauer Gebirge"
-        description="Romantik Hotel & historisches Bauernhaus in Kurort Jonsdorf. Gemütliche Zimmer, feine regionale Gastronomie im Kaminrestaurant und Urlaub im Naturpark Zittauer Gebirge."
+        title="Romantik Hotel & Restaurant Zum Lindengarten – Jonsdorf, Zittauer Gebirge"
+        description="Romantik Hotel & Restaurant Zum Lindengarten in Kurort Jonsdorf: Urlaub im historischen Umgebindehaus, gut essen im Kaminrestaurant & Biergarten im Zittauer Gebirge."
         canonicalPath="/"
       />
       {/* ========== HERO ========== */}

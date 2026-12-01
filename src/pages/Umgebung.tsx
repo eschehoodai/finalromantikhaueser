@@ -24,7 +24,7 @@ export default function Umgebung() {
     <main>
       <SEO
         title="Zittauer Gebirge & Ausflugsziele"
-        description="Aktivurlaub und Erholung im Naturpark Zittauer Gebirge: Entdecken Sie Kurort Jonsdorf, Felsenstädte, Wanderwege und das Dreiländereck."
+        description="Aktivurlaub und Erholung im Naturpark Zittauer Gebirge: Entdecken Sie Kurort Jonsdorf, Felsenstädte, Wanderwege, Einkehr im Restaurant Zum Lindengarten und das Dreiländereck."
         canonicalPath="/umgebung"
       />
       {/* HERO */}

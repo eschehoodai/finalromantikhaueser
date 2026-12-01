@@ -51,8 +51,8 @@ export default function Restaurant() {
   return (
     <main>
       <SEO
-        title="Unser Restaurant & Kaminzimmer"
-        description="Heimische Spezialitäten, gemütliches Kaminzimmer und idyllischer Biergarten im Luftkurort Jonsdorf. Täglich geöffnet für kulinarischen Genuss und Feierlichkeiten."
+        title="Restaurant Zum Lindengarten in Jonsdorf – Gut essen im Zittauer Gebirge"
+        description="Gut essen in Jonsdorf (Zittauer Gebirge): Restaurant mit Kaminzimmer & Biergarten. Täglich geöffnet – Mittagessen Sa/So ab 12 Uhr & romantisches Abendessen."
         canonicalPath="/restaurant"
       />
       {/* HERO */}

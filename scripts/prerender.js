@@ -235,9 +235,9 @@ const staticFooterHtml = `
 const routes = [
   {
     path: '/',
-    title: 'Romantik Hotel Zum Lindengarten – Urlaub im Zittauer Gebirge',
+    title: 'Romantik Hotel & Restaurant Zum Lindengarten – Jonsdorf, Zittauer Gebirge',
     description:
-      'Romantik Hotel & historisches Bauernhaus in Kurort Jonsdorf. Gemütliche Zimmer, feine regionale Gastronomie im Kaminrestaurant und Urlaub im Naturpark Zittauer Gebirge.',
+      'Romantik Hotel & Restaurant Zum Lindengarten in Kurort Jonsdorf: Urlaub im historischen Umgebindehaus, gut essen im Kaminrestaurant & Biergarten im Zittauer Gebirge.',
     bodyHtml: `
       <main>
         <h1>Romantik Hotel &amp; Restaurant „Zum Lindengarten“ – Urlaub &amp; Genuss im Zittauer Gebirge</h1>
@@ -255,9 +255,9 @@ const routes = [
   },
   {
     path: '/restaurant',
-    title: `Unser Restaurant & Kaminzimmer${BRAND_SUFFIX}`,
+    title: 'Restaurant Zum Lindengarten in Jonsdorf – Gut essen im Zittauer Gebirge',
     description:
-      'Heimische Spezialitäten, gemütliches Kaminzimmer und idyllischer Biergarten im Luftkurort Jonsdorf. Täglich geöffnet für Mittagessen am Wochenende, romantisches Abendessen und Feierlichkeiten.',
+      'Gut essen in Jonsdorf (Zittauer Gebirge): Restaurant mit Kaminzimmer & Biergarten. Täglich geöffnet – Mittagessen Sa/So ab 12 Uhr & romantisches Abendessen.',
     extraSchemas: [buildFaqSchema(restaurantFaqItems)],
     bodyHtml: `
       <main>
